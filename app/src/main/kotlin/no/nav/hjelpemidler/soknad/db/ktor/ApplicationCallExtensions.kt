@@ -11,7 +11,7 @@ import io.ktor.server.response.respondBytesWriter
 import io.ktor.util.filter
 import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.copyTo
-import no.nav.hjelpemidler.server.ktor.security.AutentisertInnbygger
+import no.nav.hjelpemidler.security.AutentisertInnbygger
 import no.nav.hjelpemidler.server.ktor.security.AuthenticationProviderName
 import java.util.UUID
 
