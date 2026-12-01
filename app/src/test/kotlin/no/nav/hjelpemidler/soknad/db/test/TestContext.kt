@@ -23,7 +23,7 @@ import no.nav.hjelpemidler.behovsmeldingsmodell.v2.Innsenderbehovsmelding
 import no.nav.hjelpemidler.domain.person.Fødselsnummer
 import no.nav.hjelpemidler.domain.person.lagTilfeldigFødselsnummer
 import no.nav.hjelpemidler.domain.tilgang.Applikasjonsnavn
-import no.nav.hjelpemidler.security.AuthenticatedApplication
+import no.nav.hjelpemidler.security.AutentisertApplikasjon
 import no.nav.hjelpemidler.server.ktor.security.test.bearerAuth
 import no.nav.hjelpemidler.soknad.db.client.safselvbetjening.SafselvbetjeningClient
 import no.nav.hjelpemidler.soknad.db.grunndata.GrunndataClient
@@ -44,7 +44,7 @@ class TestContext(
     val rolleClient: RolleClient = mockk(),
     val safselvbetjeningClient: SafselvbetjeningClient = mockk(),
 ) {
-    val systembruker = AuthenticatedApplication(Applikasjonsnavn("test"))
+    val systembruker = AutentisertApplikasjon(Applikasjonsnavn("test"))
 
     init {
         coEvery { grunndataClient.hentProdukter(any()) } answers {
