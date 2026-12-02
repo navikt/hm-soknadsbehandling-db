@@ -8,6 +8,7 @@ import no.nav.hjelpemidler.behovsmeldingsmodell.v2.Iso6
 import no.nav.hjelpemidler.behovsmeldingsmodell.v2.OpplysningInnholdstype
 import no.nav.hjelpemidler.behovsmeldingsmodell.v2.OpplysningKey
 import no.nav.hjelpemidler.behovsmeldingsmodell.v2.Produktkategori
+import no.nav.hjelpemidler.behovsmeldingsmodell.v2.Vedlegg
 import no.nav.hjelpemidler.configuration.Environment
 import no.nav.hjelpemidler.domain.geografi.Bydel
 import no.nav.hjelpemidler.domain.geografi.Kommune
@@ -111,23 +112,6 @@ data class Innsenderbehovsmelding(
             }
         }
     }
-}
-
-@JsonInclude(JsonInclude.Include.NON_NULL)
-data class Vedlegg(
-    val id: UUID,
-    val navn: String,
-    val type: VedleggType,
-)
-
-@JsonInclude(JsonInclude.Include.NON_NULL)
-enum class VedleggType {
-    LEGEERKLÆRING_FOR_VARMEHJELPEMIDDEL,
-    DØRAUTOMATIKK_DØR_BILDE,
-    DØRAUTOMATIKK_DØR_PRODUSENT_DOKUMENTASJON,
-    DØRAUTOMATIKK_EKSISTERENDE_DØRAUTOMATIKK_BILDE,
-    DØRAUTOMATIKK_MÅLSATT_TEGNING,
-    DØRAUTOMATIKK_GODKJENNING_MONTERING,
 }
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
